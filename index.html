@@ -130,10 +130,10 @@
 <body>
   <div class="layout">
     <div class="panel">
-      <h2>Nhập số liệu cuối ca</h2>
+      <h2>Nhập số liệu </h2>
       <div class="grid-2">
         <div class="field"><label>Ngày</label><input id="inDate" value="28/12/2026" /></div>
-        <div class="field"><label>Ca</label><input id="inShift" value="Cuối Ca" /></div>
+        <div class="field"><label>Ca</label><input id="inShift" value="" /></div>
       </div>
       <div class="field"><label>Người báo cáo</label><input id="inSup" value="HV Team Shift Sup Tuấn Anh" /></div>
       <div class="grid-2">
@@ -175,7 +175,7 @@
             <div class="meta-pill">
               <span>Ngày: <strong id="outDate">28/12/2026</strong></span>
               <span>|</span>
-              <span>Ca: <strong class="ca" id="outShift">Cuối Ca</strong></span>
+              <span>Ca: <strong class="ca" id="outShift"></strong></span>
             </div>
           </div>
 
@@ -277,7 +277,7 @@
     const fmt = (n) => Number(n || 0).toLocaleString("en-US");
     const sync = () => {
       outDate.textContent = inDate.value || "__/__/2026";
-      outShift.textContent = inShift.value || "Cuối Ca";
+      outShift.textContent = inShift.value || "";
       outSup.textContent = `${inSup.value || "HV Team Shift Sup Tuấn Anh"} — Báo Cáo Giao Ca`;
       outArea.textContent = `[ ${inArea.value || "Không vấn đề"} ]`;
       outCcdc.textContent = `[ ${inCcdc.value || "Không vấn đề"} ]`;
