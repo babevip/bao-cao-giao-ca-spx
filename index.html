@@ -1415,19 +1415,19 @@
           <div class="grid-4">
             <div class="field">
               <label for="inFte">FTE</label>
-              <input id="inFte" type="number" inputmode="numeric" value="5" />
+              <input id="inFte" type="number" min="0" inputmode="numeric" value="5" />
             </div>
             <div class="field">
               <label for="inSbpo">S-BPO</label>
-              <input id="inSbpo" type="number" inputmode="numeric" value="1" />
+              <input id="inSbpo" type="number" min="0" inputmode="numeric" value="1" />
             </div>
             <div class="field">
               <label for="inOs">OS</label>
-              <input id="inOs" type="number" inputmode="numeric" value="0" />
+              <input id="inOs" type="number" min="0" inputmode="numeric" value="0" />
             </div>
             <div class="field">
               <label for="inTotal">Tổng NS</label>
-              <input id="inTotal" type="number" inputmode="numeric" value="6" />
+              <input id="inTotal" type="number" inputmode="numeric" value="6" readonly tabindex="-1" title="Tự động tính tổng FTE + S-BPO + OS" style="background:#EEF2F6;color:#0F172A;font-weight:800;border-color:#CBD5E1;cursor:default;" />
             </div>
           </div>
         </div>
@@ -1833,7 +1833,6 @@
 
     let lastBlob = null;
     let lastFileName = "bao-cao-giao-ca-spx.png";
-    let totalManuallyEdited = false;
     let dateManuallyEdited = false;
 
     const formatToday = () => {
@@ -1991,21 +1990,16 @@
       applyStatusStyle(document.getElementById("pillCcdc"), ccdcVal);
       applyStatusStyle(document.getElementById("pillIssue"), issueVal, document.getElementById("issueNoteBox"));
 
-      const fte = +inFte.value || 0;
-      const sbpo = +inSbpo.value || 0;
-      const os = +inOs.value || 0;
+      const fte = Math.max(0, +inFte.value || 0);
+      const sbpo = Math.max(0, +inSbpo.value || 0);
+      const os = Math.max(0, +inOs.value || 0);
       const autoSum = fte + sbpo + os;
 
-      if (sourceId === "inTotal") {
-        totalManuallyEdited = inTotal.value !== "" && +inTotal.value !== autoSum;
-      } else if (["inFte", "inSbpo", "inOs"].includes(sourceId) && !totalManuallyEdited) {
-        inTotal.value = autoSum;
-      }
-
+      inTotal.value = autoSum;
       outFte.textContent = fte;
       outSbpo.textContent = sbpo;
       outOs.textContent = os;
-      outTotal.textContent = inTotal.value !== "" ? inTotal.value : autoSum;
+      outTotal.textContent = autoSum;
 
       const rec = Math.max(0, +inReceive.value || 0);
       const pack = Math.max(0, +inPackd.value || 0);
