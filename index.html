@@ -3,265 +3,1824 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Tạo Banner Báo Cáo Giao Ca - SPX Express</title>
+  <title>Tạo Banner Báo Cáo Giao Ca — SPX Express</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --spx-orange: #EE4D2D;
-      --dark-pill: #23272F;
-      --bg: #EEF1F5;
-      --card-bg: #FFFFFF;
-      --border: #D5DCE4;
-      --text: #1E242B;
-      --muted: #5A6572;
-      --green-bg: #DCFCE7;
-      --green-text: #15803D;
+      --spx-orange-deep: #C8371A;
+      --spx-orange-bright: #FF6B4A;
+      --spx-orange-soft: #FFF1EE;
+      --spx-ink: #111827;
+      --spx-charcoal: #1B2330;
+      --spx-slate: #475569;
+      --spx-muted: #64748B;
+      --spx-bg: #E8EDF4;
+      --spx-canvas: #F2F5F9;
+      --spx-card: #FFFFFF;
+      --spx-border: #CBD5E1;
+      --spx-border-soft: #E2E8F0;
+
+      --ok-bg: #DCFCE7;
+      --ok-border: #86EFAC;
+      --ok-text: #15803D;
+
+      --warn-bg: #FEF3C7;
+      --warn-border: #FCD34D;
+      --warn-text: #B45309;
+
+      --err-bg: #FEE2E2;
+      --err-border: #FCA5A5;
+      --err-text: #B91C1C;
+
+      --font-sans: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
     }
-    * { box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
-    .layout { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
-    .panel { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; position: sticky; top: 16px; }
-    .panel h2 { margin: 0 0 12px; font-size: 16px; color: var(--spx-orange); }
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-    .field input, .field select, .field textarea {
-      width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;
+
+    * {
+      box-sizing: border-box;
     }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    body {
+      margin: 0;
+      background: var(--spx-bg);
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(238, 77, 45, 0.08), transparent 36%),
+        radial-gradient(circle at 100% 100%, rgba(17, 24, 39, 0.06), transparent 40%);
+      color: var(--spx-ink);
+      font-family: var(--font-sans);
+      padding: 16px;
+      min-height: 100vh;
+    }
+
+    /* ==================== STUDIO SHELL ==================== */
+    .studio-topbar {
+      max-width: 1480px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .studio-badge {
+      background: var(--spx-orange);
+      color: #fff;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(238, 77, 45, 0.28);
+    }
+
+    .studio-heading {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--spx-ink);
+      letter-spacing: -0.01em;
+    }
+
+    .studio-sub {
+      font-size: 12.5px;
+      color: var(--spx-muted);
+      font-weight: 500;
+    }
+
+    .theme-Bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      padding: 5px;
+      border-radius: 10px;
+      border: 1px solid var(--spx-border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .theme-bar-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--spx-muted);
+      padding: 0 8px;
+    }
+
+    .theme-chip {
+      border: none;
+      background: transparent;
+      color: var(--spx-slate);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-chip:hover {
+      background: #F1F5F9;
+      color: var(--spx-ink);
+    }
+
+    .theme-chip.active {
+      background: var(--spx-ink);
+      color: #fff;
+    }
+
+    .swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .layout {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* ==================== CONTROL PANEL ==================== */
+    .panel {
+      background: #FFFFFF;
+      border: 1px solid var(--spx-border);
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      background: linear-gradient(135deg, #111827 0%, #1F2937 100%);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--spx-orange);
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .panel-header span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #94A3B8;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .panel-body {
+      padding: 14px 16px 16px;
+      max-height: calc(100vh - 155px);
+      overflow-y: auto;
+    }
+
+    .form-section {
+      border: 1px solid var(--spx-border-soft);
+      background: #F8FAFC;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-section-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--spx-orange);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field {
+      margin-bottom: 9px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--spx-slate);
+      margin-bottom: 4px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .label-row label {
+      margin-bottom: 0;
+    }
+
+    .date-mode-btn {
+      border: 1px solid var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      line-height: 1.3;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .date-mode-btn.is-manual {
+      border-color: #FDBAAB;
+      background: var(--spx-orange-soft);
+      color: var(--spx-orange-deep);
+    }
+
+    .date-mode-btn.is-manual:hover {
+      background: var(--spx-orange);
+      border-color: var(--spx-orange);
+      color: #FFFFFF;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid var(--spx-border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      color: var(--spx-ink);
+      background: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--spx-orange);
+      box-shadow: 0 0 0 3px rgba(238, 77, 45, 0.14);
+    }
+
+    .field textarea {
+      resize: vertical;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .logo-upload-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      border-radius: 8px;
+      border: 1.5px dashed var(--spx-border);
+      background: #fff;
+      color: var(--spx-slate);
+      cursor: pointer;
+      flex: 1;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--spx-orange);
+      color: var(--spx-orange);
+      background: var(--spx-orange-soft);
+    }
+
+    .btn-reset-logo {
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid var(--spx-border);
+      background: #F1F5F9;
+      color: var(--spx-ink);
+      cursor: pointer;
+      display: none;
+    }
+
+    .panel-actions {
+      padding: 12px 16px 14px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--spx-border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
     .btn {
-      width: 100%; padding: 12px 14px; border: none; border-radius: 8px;
-      background: var(--spx-orange); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #EE4D2D 0%, #D73818 100%);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(238, 77, 45, 0.3);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
-    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
-    .status-msg { margin-top: 8px; font-size: 12px; color: var(--muted); min-height: 16px; }
 
-    /* Khung preview co giãn trên mobile, giữ nguyên 1280x720 khi xuất */
-    .banner-wrap { width: 100%; overflow: hidden; }
-    .banner-stage { width: 100%; position: relative; }
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(238, 77, 45, 0.38);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-copy {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--spx-border);
+      background: #F8FAFC;
+      color: var(--spx-ink);
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-copy:hover:not(:disabled) {
+      background: #EEF2F6;
+      border-color: #94A3B8;
+    }
+
+    .status-msg {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--spx-muted);
+      min-height: 16px;
+      text-align: center;
+    }
+
+    /* ==================== BANNER STAGE & 1280x720 CANVAS ==================== */
+    .preview-column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .preview-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--spx-muted);
+      padding: 0 4px;
+    }
+
+    .banner-wrap {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 14px;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: #0F172A;
+    }
+
+    .banner-stage {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /*
+     * LƯU Ý KỸ THUẬT CHO HTML2CANVAS:
+     * Không sử dụng backdrop-filter, background-clip:text hay SVG <text> bên trong #banner
+     * để đảm bảo ảnh PNG xuất ra sắc nét 100% trên cả iOS, Android và PC.
+     */
     .banner {
-      width: 1280px; height: 720px; background: #F5F7FA;
-      background-image: linear-gradient(to right, rgba(148,163,184,0.14) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(148,163,184,0.14) 1px, transparent 1px);
+      width: 1280px;
+      height: 720px;
+      background-color: #F1F4F9;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.15) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.15) 1px, transparent 1px);
       background-size: 32px 32px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       transform-origin: top left;
+      position: relative;
+      overflow: hidden;
+      color: var(--spx-ink);
     }
-    .header {
-      background: var(--spx-orange); color: #fff; padding: 18px 32px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .header-left { display: flex; align-items: center; gap: 20px; }
-    .logo { font-size: 40px; font-weight: 900; letter-spacing: -1px; line-height: 0.95; }
-    .logo span { display: block; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-align: right; }
-    .divider { width: 2px; height: 52px; background: rgba(255,255,255,0.45); }
-    .title { font-size: 30px; font-weight: 800; letter-spacing: 0.4px; }
-    .subtitle { font-size: 16px; opacity: 0.95; margin-top: 2px; }
-    .meta-pill {
-      background: #fff; color: var(--text); padding: 10px 18px; border-radius: 999px;
-      font-weight: 700; font-size: 16px; display: flex; gap: 12px; align-items: center;
-    }
-    .meta-pill .ca { color: var(--green-text); }
 
-    .content { padding: 24px 32px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: 1; }
-    .card {
-      background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden;
-      display: flex; flex-direction: column;
+    /* ==================== BANNER HEADER (LIVERY SYSTEM) ==================== */
+    .b-header {
+      height: 114px;
+      background: linear-gradient(100deg, #EE4D2D 0%, #E54322 58%, #C93517 100%);
+      color: #FFFFFF;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid #111827;
+      flex-shrink: 0;
     }
-    .card-head {
-      background: #EEF2F6; border-bottom: 1.5px solid var(--border);
-      padding: 12px 18px; font-size: 19px; font-weight: 800; color: var(--text);
-    }
-    .card-body { padding: 18px 20px; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-    .badge-ok {
-      display: inline-block; background: var(--green-bg); color: var(--green-text);
-      padding: 4px 12px; border-radius: 8px; font-weight: 700; font-size: 16px;
-    }
-    .staff-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .staff-box { border: 1.5px solid var(--border); border-radius: 10px; text-align: center; overflow: hidden; }
-    .staff-box .lbl { background: #F8FAFC; padding: 6px; font-size: 14px; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--border); }
-    .staff-box .val { padding: 10px 6px; font-size: 28px; font-weight: 900; }
 
-    .vol-table { width: 100%; border-collapse: collapse; border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; }
-    .vol-table td { border: 1px solid var(--border); padding: 14px 16px; vertical-align: middle; }
+    .b-header-chevrons {
+      position: absolute;
+      right: 230px;
+      top: 0;
+      height: 114px;
+      width: 440px;
+      pointer-events: none;
+    }
+
+    .b-header-accent-line {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 340px;
+      height: 4px;
+      background: #FF947D;
+    }
+
+    .b-header-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Logo SPX Express hòa trực tiếp vào nền header (không đóng khung) */
+    .spx-logo-plaque {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 2px 4px 2px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+      position: relative;
+      min-width: auto;
+      height: 68px;
+      flex-shrink: 0;
+    }
+
+    .spx-logo-plaque img.custom-logo-img {
+      max-height: 60px;
+      max-width: 170px;
+      object-fit: contain;
+      display: none;
+    }
+
+    /* Vạch phân cách nghiêng -12° đồng bộ góc động học của logo SPX */
+    .b-logo-divider {
+      width: 2px;
+      height: 58px;
+      background: rgba(255, 255, 255, 0.36);
+      transform: skewX(-12deg);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .b-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .b-eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .b-eyebrow-tag {
+      background: rgba(17, 24, 39, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+
+    .b-eyebrow-sub {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: rgba(255, 255, 255, 0.88);
+      text-transform: uppercase;
+    }
+
+    .b-title {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: #FFFFFF;
+      margin: 1px 0;
+    }
+
+    .b-subtitle {
+      font-size: 15px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .b-subtitle-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #FDE047;
+      display: inline-block;
+    }
+
+    /* Khung Ngày / Ca trực dạng Telemetry Capsule */
+    .b-meta-capsule {
+      position: relative;
+      z-index: 2;
+      background: #FFFFFF;
+      color: var(--spx-ink);
+      border-radius: 13px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 8px 20px rgba(92, 18, 4, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .b-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .b-meta-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--spx-muted);
+    }
+
+    .b-meta-val {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--spx-ink);
+      line-height: 1.2;
+    }
+
+    .b-meta-divider {
+      width: 1.5px;
+      height: 34px;
+      background: #E2E8F0;
+    }
+
+    .b-shift-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ok-text);
+      background: var(--ok-bg);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--ok-border);
+    }
+
+    .b-shift-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16A34A;
+      display: inline-block;
+    }
+
+    /* ==================== THEMES OVERRIDES ==================== */
+    /* Theme 2: Carbon Điều Hành */
+    .banner.theme-carbon .b-header {
+      background: linear-gradient(100deg, #0F172A 0%, #182234 62%, #1E293B 100%);
+      border-bottom: 4px solid #EE4D2D;
+    }
+    .banner.theme-carbon .spx-logo-plaque {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+    .banner.theme-carbon .b-logo-divider {
+      background: rgba(238, 77, 45, 0.55);
+    }
+    .banner.theme-carbon .b-eyebrow-tag {
+      background: rgba(238, 77, 45, 0.22);
+      border-color: rgba(238, 77, 45, 0.55);
+      color: #FF8B73;
+    }
+    .banner.theme-carbon .b-meta-capsule {
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Theme 3: Manifest Sáng Tinh Gọn */
+    .banner.theme-light .b-header {
+      background: #FFFFFF;
+      color: var(--spx-ink);
+      border-top: 7px solid #EE4D2D;
+      border-bottom: 2px solid #CBD5E1;
+    }
+    .banner.theme-light .spx-logo-plaque {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+    .banner.theme-light .b-logo-divider {
+      background: #CBD5E1;
+    }
+    .banner.theme-light .b-eyebrow-tag {
+      background: #FFF1EE;
+      border-color: #FDBAAB;
+      color: #D9381A;
+    }
+    .banner.theme-light .b-eyebrow-sub {
+      color: var(--spx-muted);
+    }
+    .banner.theme-light .b-title {
+      color: var(--spx-ink);
+    }
+    .banner.theme-light .b-subtitle {
+      color: var(--spx-slate);
+    }
+    .banner.theme-light .b-subtitle-dot {
+      background: #EE4D2D;
+    }
+    .banner.theme-light .b-meta-capsule {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      box-shadow: none;
+    }
+
+    /* ==================== BANNER 2x2 CONTENT GRID ==================== */
+    .b-content {
+      flex: 1;
+      padding: 15px 28px 13px;
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      grid-template-rows: 1.14fr 0.86fr;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .b-card {
+      background: var(--spx-card);
+      border: 1.5px solid #CFD8E3;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .b-card-head {
+      background: #F4F7FB;
+      border-bottom: 1.5px solid #DCE3EC;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .b-card-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .b-sec-num {
+      background: var(--spx-ink);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border-left: 3px solid var(--spx-orange);
+      letter-spacing: 0.5px;
+    }
+
+    .b-card-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--spx-ink);
+      letter-spacing: 0.1px;
+    }
+
+    .b-card-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748B;
+      background: #E7EDF4;
+      padding: 3px 8px;
+      border-radius: 5px;
+      letter-spacing: 0.5px;
+    }
+
+    .b-card-body {
+      padding: 12px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    /* Status Badges (OK / Issue) */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.2;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid var(--ok-border);
+    }
+
+    .status-pill.is-alert {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border-color: var(--err-border);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16A34A;
+      flex-shrink: 0;
+    }
+
+    .status-pill.is-alert .status-dot {
+      background: #DC2626;
+    }
+
+    /* CARD 1: Diện tích, Nhân sự, CCDC */
+    .kv-bar {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kv-label {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1E293B;
+    }
+
+    .staff-block-label {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--spx-slate);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) 1.22fr;
+      gap: 9px;
+    }
+
+    .staff-box {
+      border: 1.5px solid #D5DCE6;
+      border-radius: 10px;
+      background: #FFFFFF;
+      text-align: center;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .staff-box .lbl {
+      background: #F1F5F9;
+      padding: 5px 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--spx-slate);
+      border-bottom: 1px solid #DCE3EC;
+      letter-spacing: 0.3px;
+    }
+
+    .staff-box .val {
+      padding: 7px 6px;
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--spx-ink);
+      line-height: 1.15;
+    }
+
+    .staff-box.total-box {
+      background: var(--spx-ink);
+      border-color: var(--spx-ink);
+    }
+
+    .staff-box.total-box .lbl {
+      background: var(--spx-orange);
+      color: #FFFFFF;
+      border-bottom-color: rgba(0, 0, 0, 0.15);
+    }
+
+    .staff-box.total-box .val {
+      color: #FFFFFF;
+    }
+
+    /* CARD 2: Volume Xử Lý */
+    .vol-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .vol-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.5px solid #DCE3EC;
+      border-radius: 12px;
+      padding: 9px 15px;
+      background: #FFFFFF;
+    }
+
+    .vol-row.vol-primary {
+      background: #FFF7F5;
+      border-color: #F8C4B8;
+    }
+
+    .vol-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vol-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .vol-icon-orange {
+      background: #FFE4DE;
+      border: 1px solid #FDBAAB;
+    }
+
+    .vol-icon-dark {
+      background: #E2E8F0;
+      border: 1px solid #CBD5E1;
+    }
+
+    .vol-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--spx-ink);
+      line-height: 1.15;
+    }
+
+    .vol-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--spx-muted);
+      margin-top: 2px;
+    }
+
+    .vol-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
     .vol-pill-orange {
-      display: inline-block; background: var(--spx-orange); color: #fff;
-      font-weight: 900; font-size: 28px; padding: 4px 20px; border-radius: 999px;
+      background: var(--spx-orange);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 27px;
+      line-height: 1.1;
+      padding: 6px 20px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(238, 77, 45, 0.25);
     }
+
     .vol-pill-dark {
-      display: inline-block; background: var(--dark-pill); color: #fff;
-      font-weight: 900; font-size: 28px; padding: 4px 20px; border-radius: 999px;
-    }
-    .handover-grid { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; }
-    .handover-cell { padding: 16px; display: flex; justify-content: space-between; align-items: center; border-right: 1px solid var(--border); }
-    .handover-cell:last-child { border-right: none; }
-    .handover-num { font-size: 32px; font-weight: 900; text-align: center; }
-    .handover-tag { font-size: 12px; padding: 3px 8px; border-radius: 6px; background: #E2E8F0; font-weight: 700; text-align: center; }
-    .handover-tag.ok { background: var(--green-bg); color: var(--green-text); }
-
-    .footer {
-      padding: 10px 32px 18px; display: flex; justify-content: space-between; align-items: center;
-      font-size: 15px; font-weight: 600; color: var(--muted);
+      background: var(--spx-charcoal);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 27px;
+      line-height: 1.1;
+      padding: 6px 20px;
+      border-radius: 999px;
     }
 
-    /* Modal xem trước ảnh trên điện thoại */
+    .vol-unit {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--spx-muted);
+      padding-right: 4px;
+    }
+
+    .ratio-strip {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 9px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ratio-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--spx-slate);
+      white-space: nowrap;
+    }
+
+    .ratio-track {
+      flex: 1;
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .ratio-fill {
+      height: 100%;
+      background: var(--spx-orange);
+      border-radius: 999px;
+      width: 22%;
+    }
+
+    .ratio-val {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--spx-ink);
+      white-space: nowrap;
+    }
+
+    /* CARD 3: Phát Sinh Trong Ca */
+    .issue-note-box {
+      flex: 1;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid #16A34A;
+      border-radius: 10px;
+      padding: 12px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .issue-note-box.is-alert {
+      background: #FFF8F8;
+      border-color: #FECACA;
+      border-left-color: #DC2626;
+    }
+
+    .issue-note-caption {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--spx-muted);
+      margin-bottom: 5px;
+    }
+
+    .issue-note-text {
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.48;
+      color: #1E293B;
+    }
+
+    /* CARD 4: Bàn Giao Hàng Hóa */
+    .handover-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .handover-tile {
+      border: 1.5px solid #DCE3EC;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .handover-tile.tile-pending {
+      border-top: 4px solid #F59E0B;
+      background: #FFFDF7;
+    }
+
+    .handover-tile.tile-received {
+      border-top: 4px solid #16A34A;
+      background: #F7FEF9;
+    }
+
+    .handover-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .handover-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--spx-ink);
+    }
+
+    .handover-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--spx-muted);
+    }
+
+    .handover-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+      width: fit-content;
+    }
+
+    .handover-tag.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .handover-num {
+      font-family: var(--font-mono);
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--spx-ink);
+      line-height: 1;
+    }
+
+    .handover-tile.tile-received .handover-num {
+      color: #15803D;
+    }
+
+    .ratio-fill.fill-emerald {
+      background: #16A34A;
+    }
+
+    /* ==================== BANNER FOOTER (WAYBILL STRIP) ==================== */
+    .b-footer {
+      height: 42px;
+      background: #FFFFFF;
+      border-top: 1.5px solid #D5DCE6;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--spx-slate);
+      flex-shrink: 0;
+    }
+
+    .b-footer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 0.4px;
+    }
+
+    .b-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .b-done-badge {
+      background: var(--spx-ink);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .b-done-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+      display: inline-block;
+    }
+
+    /* ==================== PREVIEW MODAL ==================== */
     .modal {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.78);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
     }
-    .modal.open { display: flex; }
-    .modal-box {
-      background: #fff; border-radius: 14px; max-width: 720px; width: 100%;
-      padding: 14px; display: flex; flex-direction: column; gap: 12px;
-    }
-    .modal-box img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); }
-    .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .modal-actions button, .modal-actions a {
-      flex: 1; text-align: center; text-decoration: none; padding: 10px 12px;
-      border-radius: 8px; font-weight: 700; font-size: 14px; border: 1px solid var(--border);
-    }
-    .btn-secondary { background: #F1F5F9; color: var(--text); }
 
-    @media (max-width: 1100px) {
-      .layout { grid-template-columns: 1fr; }
-      .panel { position: static; }
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 16px;
+      max-width: 780px;
+      width: 100%;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--spx-ink);
+    }
+
+    .modal-hint {
+      font-size: 12px;
+      color: var(--spx-muted);
+      font-weight: 600;
+    }
+
+    .modal-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--spx-border);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-actions button,
+    .modal-actions a {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: #F1F5F9;
+      color: var(--spx-ink);
+      border: 1px solid var(--spx-border);
+    }
+
+    @media (max-width: 1140px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .panel-body {
+        max-height: none;
+      }
     }
   </style>
 </head>
 <body>
+  <!-- TOP STUDIO BAR -->
+  <div class="studio-topbar">
+    <div class="studio-brand">
+      <div class="studio-badge">SPX</div>
+      <div>
+        <div class="studio-heading">Trình Tạo Banner Báo Cáo Giao Ca — SPX Express</div>
+        <div class="studio-sub">Chuẩn khung hình 16:9 HD (1280 × 720) • Tối ưu gửi Zalo / SeaTalk / Lark</div>
+      </div>
+    </div>
+    <div class="theme-Bar" role="group" aria-label="Chọn giao diện banner">
+      <span class="theme-bar-label">Giao diện:</span>
+      <button type="button" class="theme-chip active" data-theme="orange" onclick="setBannerTheme('orange')">
+        <span class="swatch-dot" style="background:#EE4D2D;"></span>Cam SPX Đặc Trưng
+      </button>
+      <button type="button" class="theme-chip" data-theme="carbon" onclick="setBannerTheme('carbon')">
+        <span class="swatch-dot" style="background:#111827;"></span>Carbon Điều Hành
+      </button>
+      <button type="button" class="theme-chip" data-theme="light" onclick="setBannerTheme('light')">
+        <span class="swatch-dot" style="background:#F8FAFC;border:1.5px solid #EE4D2D;"></span>Manifest Tinh Gọn
+      </button>
+    </div>
+  </div>
+
   <div class="layout">
+    <!-- LEFT INPUT PANEL -->
     <div class="panel">
-      <h2>Nhập số liệu </h2>
-      <div class="grid-2">
-        <div class="field"><label>Ngày</label><input id="inDate" value="28/12/2026" /></div>
-        <div class="field"><label>Ca</label><input id="inShift" value="" /></div>
+      <div class="panel-header">
+        <h2>Nhập số liệu giao ca</h2>
+        <span>LIVE 16:9</span>
       </div>
-      <div class="field"><label>Người báo cáo</label><input id="inSup" value="HV Team Shift Sup Tuấn Anh" /></div>
-      <div class="grid-2">
-        <div class="field"><label>Diện tích lưu trữ</label><input id="inArea" value="Không vấn đề" /></div>
-        <div class="field"><label>CCDC</label><input id="inCcdc" value="Không vấn đề" /></div>
+
+      <div class="panel-body">
+        <!-- Thông tin chung & Logo -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <span>Thông tin ca & Kho</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="inHub">Kho / Trung tâm</label>
+              <input id="inHub" value="KHO MEGA B" />
+            </div>
+            <div class="field">
+              <label for="inDoneState">Trạng thái cuối ca</label>
+              <input id="inDoneState" value="Đã hoàn thành ca" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <div class="label-row">
+                <label for="inDate">Ngày báo cáo</label>
+                <button type="button" id="btnAutoDate" class="date-mode-btn" onclick="resetDateToToday()" title="Đang tự động cập nhật theo ngày hiện tại — sửa ô bên dưới để nhập tay">Tự động</button>
+              </div>
+              <input id="inDate" placeholder="DD/MM/YYYY" />
+            </div>
+            <div class="field">
+              <label for="inShift">Ca trực</label>
+              <input id="inShift" value="Cuối Ca" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="inSup">Người báo cáo</label>
+            <input id="inSup" value="HV Team Shift Sup Tuấn Anh" />
+          </div>
+          <div class="field">
+            <label>Logo thương hiệu (Mặc định: Vector SPX Express)</label>
+            <div class="logo-upload-row">
+              <label class="btn-ghost" for="inCustomLogo">Tải logo ảnh khác (tùy chọn)</label>
+              <input id="inCustomLogo" type="file" accept="image/*" style="display:none" onchange="handleLogoUpload(event)" />
+              <button id="btnResetLogo" type="button" class="btn-reset-logo" onclick="resetCustomLogo()">Dùng logo SPX chuẩn</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mục 1: Diện tích, Nhân sự, CCDC -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <span>1. Diện tích, Nhân sự & CCDC</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="inArea">Diện tích lưu trữ</label>
+              <input id="inArea" value="Không vấn đề" />
+            </div>
+            <div class="field">
+              <label for="inCcdc">Tình trạng CCDC</label>
+              <input id="inCcdc" value="Không vấn đề" />
+            </div>
+          </div>
+          <div class="grid-4">
+            <div class="field">
+              <label for="inFte">FTE</label>
+              <input id="inFte" type="number" inputmode="numeric" value="5" />
+            </div>
+            <div class="field">
+              <label for="inSbpo">S-BPO</label>
+              <input id="inSbpo" type="number" inputmode="numeric" value="1" />
+            </div>
+            <div class="field">
+              <label for="inOs">OS</label>
+              <input id="inOs" type="number" inputmode="numeric" value="0" />
+            </div>
+            <div class="field">
+              <label for="inTotal">Tổng NS</label>
+              <input id="inTotal" type="number" inputmode="numeric" value="6" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Mục 2: Volume xử lý -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <span>2. Volume xử lý trong ca</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="inReceive">Receive (Nhận)</label>
+              <input id="inReceive" type="number" inputmode="numeric" value="1088" />
+            </div>
+            <div class="field">
+              <label for="inPackd">Packd (Đóng gói)</label>
+              <input id="inPackd" type="number" inputmode="numeric" value="241" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Mục 3: Phát sinh trong ca -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <span>3. Phát sinh trong ca</span>
+          </div>
+          <div class="field">
+            <label for="inIssueStatus">Tình trạng phát sinh</label>
+            <input id="inIssueStatus" value="Không vấn đề" />
+          </div>
+          <div class="field">
+            <label for="inIssueNote">Chi tiết ghi nhận</label>
+            <textarea id="inIssueNote" rows="2">Toàn bộ ca làm việc ổn định, không có sự cố về thiết bị, nhân sự hay hạ tầng.</textarea>
+          </div>
+        </div>
+
+        <!-- Mục 4: Bàn giao hàng hóa -->
+        <div class="form-section" style="margin-bottom:0;">
+          <div class="form-section-title">
+            <span>4. Bàn giao hàng hóa (HV)</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="inPending">HV pending (Chờ xử lý)</label>
+              <input id="inPending" type="number" inputmode="numeric" value="85" />
+            </div>
+            <div class="field">
+              <label for="inHvReceive">HV Receive (Đã nhận)</label>
+              <input id="inHvReceive" type="number" inputmode="numeric" value="588" />
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="grid-2">
-        <div class="field"><label>FTE</label><input id="inFte" type="number" inputmode="numeric" value="5" /></div>
-        <div class="field"><label>S-BPO</label><input id="inSbpo" type="number" inputmode="numeric" value="1" /></div>
-        <div class="field"><label>OS</label><input id="inOs" type="number" inputmode="numeric" value="0" /></div>
-        <div class="field"><label>Tổng nhân sự</label><input id="inTotal" type="number" inputmode="numeric" value="6" /></div>
+
+      <div class="panel-actions">
+        <div class="action-row">
+          <button id="btnExport" class="btn" type="button" onclick="exportPNG(false)">
+            <span>Xuất ảnh PNG (16:9)</span>
+          </button>
+          <button id="btnCopy" class="btn-copy" type="button" onclick="exportPNG(true)" title="Sao chép ảnh để dán trực tiếp vào Zalo, SeaTalk">
+            Copy ảnh
+          </button>
+        </div>
+        <div id="statusMsg" class="status-msg">Sẵn sàng xuất ảnh chất lượng cao 1280 × 720.</div>
       </div>
-      <div class="grid-2">
-        <div class="field"><label>Receive</label><input id="inReceive" type="number" inputmode="numeric" value="1088" /></div>
-        <div class="field"><label>Packd</label><input id="inPackd" type="number" inputmode="numeric" value="241" /></div>
-      </div>
-      <div class="field"><label>Tình trạng phát sinh</label><input id="inIssueStatus" value="Không vấn đề" /></div>
-      <div class="field"><label>Ghi chú phát sinh</label><textarea id="inIssueNote" rows="2">Toàn bộ ca làm việc ổn định, không có sự cố về thiết bị, nhân sự hay hạ tầng.</textarea></div>
-      <div class="grid-2">
-        <div class="field"><label>HV pending</label><input id="inPending" type="number" inputmode="numeric" value="85" /></div>
-        <div class="field"><label>HV Receive</label><input id="inHvReceive" type="number" inputmode="numeric" value="588" /></div>
-      </div>
-      <button id="btnExport" class="btn" type="button" onclick="exportPNG()">Xuất ảnh PNG (16:9)</button>
-      <div id="statusMsg" class="status-msg"></div>
     </div>
 
-    <div class="banner-wrap">
-      <div id="bannerStage" class="banner-stage">
-        <div id="banner" class="banner">
-          <div class="header">
-            <div class="header-left">
-              <div class="logo">SPX<span>EXPRESS</span></div>
-              <div class="divider"></div>
-              <div>
-                <div class="title">BÁO CÁO GIAO CA — KHO MEGA B</div>
-                <div class="subtitle" id="outSup">HV Team Shift Sup Tuấn Anh — Báo Cáo Giao Ca</div>
-              </div>
-            </div>
-            <div class="meta-pill">
-              <span>Ngày: <strong id="outDate">28/12/2026</strong></span>
-              <span>|</span>
-              <span>Ca: <strong class="ca" id="outShift"></strong></span>
-            </div>
-          </div>
+    <!-- RIGHT LIVE BANNER PREVIEW -->
+    <div class="preview-column">
+      <div class="preview-meta-bar">
+        <span>BẢN XEM TRƯỚC TRỰC TIẾP (TỰ ĐỘNG CO GIÃN THEO MÀN HÌNH)</span>
+        <span>KÍCH THƯỚC XUẤT: 1280 × 720 PX</span>
+      </div>
 
-          <div class="content">
-            <div class="card">
-              <div class="card-head">1. DIỆN TÍCH, NHÂN SỰ, CCDC</div>
-              <div class="card-body">
-                <div><strong>a. Diện tích lưu trữ:</strong> <span class="badge-ok" id="outArea">[ Không vấn đề ]</span></div>
-                <div>
-                  <div style="font-weight:700;margin-bottom:8px;">b. Nhân sự:</div>
-                  <div class="staff-grid">
-                    <div class="staff-box"><div class="lbl">FTE</div><div class="val" id="outFte">5</div></div>
-                    <div class="staff-box"><div class="lbl">S-BPO</div><div class="val" id="outSbpo">1</div></div>
-                    <div class="staff-box"><div class="lbl">OS</div><div class="val" id="outOs">0</div></div>
-                    <div class="staff-box"><div class="lbl">Tổng nhân sự</div><div class="val" id="outTotal">6</div></div>
-                  </div>
+      <div class="banner-wrap">
+        <div id="bannerStage" class="banner-stage">
+          <div id="banner" class="banner">
+            <!-- ==================== BANNER HEADER ==================== -->
+            <div class="b-header">
+              <!-- Họa tiết vạch tốc độ khí động học SPX (Inline SVG chuẩn html2canvas) -->
+              <svg class="b-header-chevrons" width="440" height="120" viewBox="0 0 440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon id="chev1" points="65,0 135,0 85,120 15,120" fill="#FFFFFF" fill-opacity="0.07" />
+                <polygon id="chev2" points="155,0 205,0 155,120 105,120" fill="#FFFFFF" fill-opacity="0.05" />
+                <polygon id="chev3" points="225,0 250,0 200,120 175,120" fill="#111827" fill-opacity="0.10" />
+                <polygon id="chev4" points="275,0 385,0 335,120 225,120" fill="#FFFFFF" fill-opacity="0.06" />
+              </svg>
+              <div class="b-header-accent-line"></div>
+
+              <div class="b-header-left">
+                <!-- Logo Vector SPX Express hòa trực tiếp vào nền banner -->
+                <div class="spx-logo-plaque">
+                  <img id="customLogoImg" class="custom-logo-img" alt="SPX Custom Logo" />
+                  <svg id="spxVectorLogo" width="154" height="62" viewBox="0 0 136 63" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="translate(14, 2.5) skewX(-12)">
+                      <!-- Chữ S hình học đậm chuẩn thương hiệu -->
+                      <path class="spx-brand-main" fill="#FFFFFF" d="M24.8,12.8 L33.2,8.4 C30.2,2.4 24.4,0 17.2,0 C6.6,0 0.8,5.0 0.8,12.4 C0.8,19.8 7.0,22.8 15.8,25.3 C21.2,26.8 23.4,27.8 23.4,29.9 C23.4,32.0 20.8,33.0 16.5,33.0 C12.4,33.0 9.6,31.1 8.2,28.0 L-0.4,32.4 C2.8,39.0 9.0,42.2 16.8,42.2 C27.8,42.2 34.2,37.0 34.2,29.3 C34.2,21.5 27.8,18.4 18.8,16.0 C13.5,14.6 11.4,13.6 11.4,11.5 C11.4,9.7 13.9,8.9 17.4,8.9 C21.1,8.9 23.5,10.4 24.8,12.8 Z" />
+
+                      <!-- Chữ P hình học đậm (evenodd counter) -->
+                      <path class="spx-brand-main" fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd" d="M39.5,0.7 H60.2 C69.4,0.7 74.8,5.9 74.8,14.5 C74.8,23.1 69.4,28.3 60.2,28.3 H50.5 V41.5 H39.5 V0.7 Z M50.5,9.7 V19.3 H59.0 C62.3,19.3 63.9,17.5 63.9,14.5 C63.9,11.5 62.3,9.7 59.0,9.7 H50.5 Z" />
+
+                      <!-- Chữ X động học chuẩn SPX -->
+                      <path class="spx-brand-main" fill="#FFFFFF" d="M77.5,0.7 H90.2 L97.4,13.5 L104.6,0.7 H117.2 L103.9,20.9 L118.0,41.5 H105.2 L97.4,28.2 L89.6,41.5 H76.8 L90.9,20.9 L77.5,0.7 Z" />
+
+                      <!-- Dải vạch tốc độ kép đồng góc nghiêng -12 độ dưới chân chữ S -->
+                      <polygon class="spx-brand-accent" fill="#FFFFFF" points="1.0,47.2 33.2,47.2 33.2,51.1 1.0,51.1" />
+                      <polygon class="spx-brand-accent" fill="#FFD1C2" points="7.5,53.7 33.2,53.7 33.2,57.6 7.5,57.6" />
+
+                      <!-- Dòng chữ EXPRESS vẽ bằng Vector Path thuần 100% căn phẳng mép phải chữ X -->
+                      <g class="spx-brand-sub" fill="#FFFFFF" transform="translate(40.8, 47.0)">
+                        <!-- E -->
+                        <path d="M0,0 H7.8 V2.2 H2.5 V4.2 H7.0 V6.3 H2.5 V8.4 H8.0 V10.6 H0 V0 Z" />
+                        <!-- X -->
+                        <path d="M10.6,0 H13.4 L15.1,3.3 L16.8,0 H19.6 L16.6,5.2 L19.8,10.6 H16.9 L15.1,7.1 L13.3,10.6 H10.4 L13.6,5.2 L10.6,0 Z" />
+                        <!-- P -->
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M22.6,0 H27.8 C29.9,0 31.2,1.3 31.2,3.6 C31.2,5.9 29.9,7.2 27.8,7.2 H25.1 V10.6 H22.6 V0 Z M25.1,2.1 V5.1 H27.4 C28.3,5.1 28.7,4.5 28.7,3.6 C28.7,2.7 28.3,2.1 27.4,2.1 H25.1 Z" />
+                        <!-- R -->
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M34.2,0 H39.5 C41.6,0 42.9,1.3 42.9,3.5 C42.9,5.2 42.0,6.3 40.5,6.8 L43.2,10.6 H40.3 L37.9,7.0 H36.1 V10.6 H34.2 V0 Z M36.7,2.1 V5.0 H39.1 C40.0,5.0 40.4,4.4 40.4,3.55 C40.4,2.7 40.0,2.1 39.1,2.1 H36.7 Z" />
+                        <!-- E -->
+                        <path d="M46.2,0 H54.0 V2.2 H48.7 V4.2 H53.2 V6.3 H48.7 V8.4 H54.2 V10.6 H46.2 V0 Z" />
+                        <!-- S -->
+                        <path d="M63.4,2.8 L65.5,1.7 C64.7,0.4 63.2,0 61.3,0 C58.6,0 57.0,1.3 57.0,3.2 C57.0,5.1 58.6,5.8 60.9,6.4 C62.3,6.8 62.9,7.1 62.9,7.7 C62.9,8.3 62.2,8.6 61.0,8.6 C59.8,8.6 59.0,8.1 58.6,7.2 L56.4,8.3 C57.3,10.0 58.9,10.8 61.1,10.8 C63.9,10.8 65.6,9.5 65.6,7.5 C65.6,5.5 64.0,4.7 61.6,4.1 C60.3,3.7 59.7,3.5 59.7,2.9 C59.7,2.4 60.3,2.1 61.3,2.1 C62.3,2.1 63.0,2.4 63.4,2.8 Z" />
+                        <!-- S -->
+                        <path d="M75.4,2.8 L77.5,1.7 C76.7,0.4 75.2,0 73.3,0 C70.6,0 69.0,1.3 69.0,3.2 C69.0,5.1 70.6,5.8 72.9,6.4 C74.3,6.8 74.9,7.1 74.9,7.7 C74.9,8.3 74.2,8.6 73.0,8.6 C71.8,8.6 71.0,8.1 70.6,7.2 L68.4,8.3 C69.3,10.0 70.9,10.8 73.1,10.8 C75.9,10.8 77.6,9.5 77.6,7.5 C77.6,5.5 76.0,4.7 73.6,4.1 C72.3,3.7 71.7,3.5 71.7,2.9 C71.7,2.4 72.3,2.1 73.3,2.1 C74.3,2.1 75.0,2.4 75.4,2.8 Z" />
+                      </g>
+                    </g>
+                  </svg>
                 </div>
-                <div><strong>c. CCDC:</strong> <span class="badge-ok" id="outCcdc">[ Không vấn đề ]</span></div>
-              </div>
-            </div>
 
-            <div class="card">
-              <div class="card-head">2. VOLUME XỬ LÝ</div>
-              <div class="card-body">
-                <table class="vol-table">
-                  <tr>
-                    <td><strong>Receive</strong><br><span style="color:var(--muted);font-size:14px;">(Nhận)</span></td>
-                    <td style="text-align:center;">
-                      <div class="vol-pill-orange" id="outReceive">1,088</div>
-                      <div style="font-size:13px;color:var(--muted);margin-top:4px;">Đơn vị: Đơn / Kiện</div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td><strong>Packd</strong><br><span style="color:var(--muted);font-size:14px;">(Đóng gói)</span></td>
-                    <td style="text-align:center;">
-                      <div class="vol-pill-dark" id="outPackd">241</div>
-                    </td>
-                  </tr>
-                </table>
-              </div>
-            </div>
+                <div class="b-logo-divider"></div>
 
-            <div class="card">
-              <div class="card-head">3. PHÁT SINH TRONG CA</div>
-              <div class="card-body">
-                <div><strong>Tình trạng phát sinh:</strong> <span class="badge-ok" id="outIssueStatus">[ Không vấn đề ]</span></div>
-                <div id="outIssueNote" style="font-size:17px;line-height:1.45;color:#334155;">
-                  Toàn bộ ca làm việc ổn định, không có sự cố về thiết bị, nhân sự hay hạ tầng.
-                </div>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="card-head">4. BÀN GIAO HÀNG HÓA</div>
-              <div class="card-body">
-                <div class="handover-grid">
-                  <div class="handover-cell">
-                    <div><strong>HV pending</strong><br><span style="font-size:14px;color:var(--muted);">(Chờ xử lý)</span></div>
-                    <div><div class="handover-num" id="outPending">85</div><div class="handover-tag">Chờ bàn giao</div></div>
+                <!-- Cụm tiêu đề chính -->
+                <div class="b-title-group">
+                  <div class="b-eyebrow-row">
+                    <span class="b-eyebrow-tag">SPX HUB OPERATIONS</span>
+                    <span class="b-eyebrow-sub">• BÁO CÁO VẬN HÀNH ĐỊNH KỲ</span>
                   </div>
-                  <div class="handover-cell">
-                    <div><strong>HV Receive</strong><br><span style="font-size:14px;color:var(--muted);">(Đã nhận)</span></div>
-                    <div><div class="handover-num" id="outHvReceive">588</div><div class="handover-tag ok">Đã nhận bàn giao</div></div>
+                  <div class="b-title">BÁO CÁO GIAO CA — <span id="outHub">KHO MEGA B</span></div>
+                  <div class="b-subtitle">
+                    <span class="b-subtitle-dot"></span>
+                    <span id="outSup">HV Team Shift Sup Tuấn Anh — Báo Cáo Giao Ca</span>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
 
-          <div class="footer">
-            <div>SPX EXPRESS — KHO MEGA B — HỆ THỐNG QUẢN LÝ GIAO CA</div>
-            <div>Trạng thái: <strong>Đã hoàn thành ca</strong></div>
+              <!-- Cụm thông tin Ngày & Ca trực -->
+              <div class="b-meta-capsule">
+                <div class="b-meta-item">
+                  <span class="b-meta-lbl">Ngày báo cáo</span>
+                  <span class="b-meta-val" id="outDate">28/12/2026</span>
+                </div>
+                <div class="b-meta-divider"></div>
+                <div class="b-meta-item">
+                  <span class="b-meta-lbl">Ca làm việc</span>
+                  <div class="b-shift-pill">
+                    <span class="b-shift-dot"></span>
+                    <span id="outShift">Cuối Ca</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ==================== BANNER 2x2 CONTENT ==================== -->
+            <div class="b-content">
+              <!-- CARD 1 -->
+              <div class="b-card">
+                <div class="b-card-head">
+                  <div class="b-card-head-left">
+                    <span class="b-sec-num">01</span>
+                    <span class="b-card-title">DIỆN TÍCH, NHÂN SỰ, CCDC</span>
+                  </div>
+                  <span class="b-card-code">RESOURCE &amp; INFRA</span>
+                </div>
+                <div class="b-card-body">
+                  <div class="kv-bar">
+                    <span class="kv-label">a. Diện tích lưu trữ</span>
+                    <span class="status-pill" id="pillArea">
+                      <span class="status-dot"></span>
+                      <span id="outArea">Không vấn đề</span>
+                    </span>
+                  </div>
+
+                  <div>
+                    <div class="staff-block-label">
+                      <span>b. Cơ cấu nhân sự trực ca</span>
+                      <span style="font-family:var(--font-mono);font-size:11.5px;color:#64748B;">Đơn vị: Người</span>
+                    </div>
+                    <div class="staff-grid">
+                      <div class="staff-box">
+                        <div class="lbl">FTE</div>
+                        <div class="val" id="outFte">5</div>
+                      </div>
+                      <div class="staff-box">
+                        <div class="lbl">S-BPO</div>
+                        <div class="val" id="outSbpo">1</div>
+                      </div>
+                      <div class="staff-box">
+                        <div class="lbl">OS</div>
+                        <div class="val" id="outOs">0</div>
+                      </div>
+                      <div class="staff-box total-box">
+                        <div class="lbl">TỔNG NHÂN SỰ</div>
+                        <div class="val" id="outTotal">6</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="kv-bar">
+                    <span class="kv-label">c. Công cụ dụng cụ (CCDC)</span>
+                    <span class="status-pill" id="pillCcdc">
+                      <span class="status-dot"></span>
+                      <span id="outCcdc">Không vấn đề</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CARD 2 -->
+              <div class="b-card">
+                <div class="b-card-head">
+                  <div class="b-card-head-left">
+                    <span class="b-sec-num">02</span>
+                    <span class="b-card-title">VOLUME XỬ LÝ</span>
+                  </div>
+                  <span class="b-card-code">THROUGHPUT KPI</span>
+                </div>
+                <div class="b-card-body">
+                  <div class="vol-stack">
+                    <!-- Receive -->
+                    <div class="vol-row vol-primary">
+                      <div class="vol-left">
+                        <div class="vol-icon-box vol-icon-orange">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="#EE4D2D" stroke-width="2.2" stroke-linejoin="round"/>
+                            <path d="M12 12L20 7.5M12 12V21M12 12L4 7.5" stroke="#EE4D2D" stroke-width="2" stroke-linejoin="round"/>
+                          </svg>
+                        </div>
+                        <div>
+                          <div class="vol-name">Receive</div>
+                          <div class="vol-sub">Sản lượng nhận trong ca</div>
+                        </div>
+                      </div>
+                      <div class="vol-right">
+                        <div class="vol-pill-orange" id="outReceive">1,088</div>
+                        <div class="vol-unit">Đơn vị: Đơn / Kiện</div>
+                      </div>
+                    </div>
+
+                    <!-- Packd -->
+                    <div class="vol-row">
+                      <div class="vol-left">
+                        <div class="vol-icon-box vol-icon-dark">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="4" width="18" height="16" rx="3" stroke="#1E293B" stroke-width="2.2"/>
+                            <path d="M9 4V11L12 9L15 11V4" stroke="#EE4D2D" stroke-width="2" stroke-linejoin="round"/>
+                          </svg>
+                        </div>
+                        <div>
+                          <div class="vol-name">Packd</div>
+                          <div class="vol-sub">Sản lượng đóng gói hoàn tất</div>
+                        </div>
+                      </div>
+                      <div class="vol-right">
+                        <div class="vol-pill-dark" id="outPackd">241</div>
+                        <div class="vol-unit">Đơn vị: Đơn / Kiện</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ratio-strip">
+                    <span class="ratio-label">Tỷ lệ đóng gói / Nhận (Packd / Receive)</span>
+                    <div class="ratio-track">
+                      <div id="volRatioFill" class="ratio-fill" style="width:22.2%;"></div>
+                    </div>
+                    <span id="volRatioVal" class="ratio-val">22.2%</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CARD 3 -->
+              <div class="b-card">
+                <div class="b-card-head">
+                  <div class="b-card-head-left">
+                    <span class="b-sec-num">03</span>
+                    <span class="b-card-title">PHÁT SINH TRONG CA</span>
+                  </div>
+                  <span class="b-card-code">INCIDENT LOG</span>
+                </div>
+                <div class="b-card-body">
+                  <div class="kv-bar">
+                    <span class="kv-label">Tình trạng vận hành trong ca</span>
+                    <span class="status-pill" id="pillIssue">
+                      <span class="status-dot"></span>
+                      <span id="outIssueStatus">Không vấn đề</span>
+                    </span>
+                  </div>
+
+                  <div id="issueNoteBox" class="issue-note-box">
+                    <div class="issue-note-caption">Ghi chú chi tiết từ Shift Supervisor</div>
+                    <div id="outIssueNote" class="issue-note-text">
+                      Toàn bộ ca làm việc ổn định, không có sự cố về thiết bị, nhân sự hay hạ tầng.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CARD 4 -->
+              <div class="b-card">
+                <div class="b-card-head">
+                  <div class="b-card-head-left">
+                    <span class="b-sec-num">04</span>
+                    <span class="b-card-title">BÀN GIAO HÀNG HÓA</span>
+                  </div>
+                  <span class="b-card-code">HV HANDOVER</span>
+                </div>
+                <div class="b-card-body">
+                  <div class="handover-grid">
+                    <div class="handover-tile tile-pending">
+                      <div class="handover-info">
+                        <div class="handover-title">HV pending</div>
+                        <div class="handover-sub">(Chờ xử lý)</div>
+                        <div class="handover-tag">Chờ bàn giao</div>
+                      </div>
+                      <div class="handover-num" id="outPending">85</div>
+                    </div>
+
+                    <div class="handover-tile tile-received">
+                      <div class="handover-info">
+                        <div class="handover-title">HV Receive</div>
+                        <div class="handover-sub">(Đã nhận)</div>
+                        <div class="handover-tag ok">Đã nhận bàn giao</div>
+                      </div>
+                      <div class="handover-num" id="outHvReceive">588</div>
+                    </div>
+                  </div>
+
+                  <div class="ratio-strip">
+                    <span class="ratio-label">Tỷ lệ đã nhận bàn giao HV</span>
+                    <div class="ratio-track">
+                      <div id="hvRatioFill" class="ratio-fill fill-emerald" style="width:87.4%;"></div>
+                    </div>
+                    <span id="hvRatioVal" class="ratio-val">87.4% (588/673)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ==================== BANNER FOOTER ==================== -->
+            <div class="b-footer">
+              <div class="b-footer-left">
+                <!-- Mã vạch vận đơn trang trí chuẩn Logistics -->
+                <svg width="46" height="18" viewBox="0 0 46 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="0" y="1" width="3" height="16" fill="#EE4D2D"/>
+                  <rect x="5" y="1" width="1.5" height="16" fill="#334155"/>
+                  <rect x="8.5" y="1" width="3.5" height="16" fill="#334155"/>
+                  <rect x="14" y="1" width="1.5" height="16" fill="#334155"/>
+                  <rect x="17.5" y="1" width="2.5" height="16" fill="#334155"/>
+                  <rect x="22" y="1" width="1.5" height="16" fill="#EE4D2D"/>
+                  <rect x="25.5" y="1" width="4" height="16" fill="#334155"/>
+                  <rect x="31.5" y="1" width="1.5" height="16" fill="#334155"/>
+                  <rect x="35" y="1" width="3" height="16" fill="#334155"/>
+                  <rect x="40" y="1" width="1.5" height="16" fill="#334155"/>
+                  <rect x="43.5" y="1" width="2.5" height="16" fill="#EE4D2D"/>
+                </svg>
+                <span>SPX EXPRESS — <span id="outHubFooter">KHO MEGA B</span> — HỆ THỐNG QUẢN LÝ GIAO CA</span>
+              </div>
+              <div class="b-footer-right">
+                <span>Trạng thái:</span>
+                <span class="b-done-badge">
+                  <span class="b-done-dot"></span>
+                  <span id="outDoneState">Đã hoàn thành ca</span>
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- MODAL XEM TRƯỚC & LƯU ẢNH -->
   <div id="previewModal" class="modal" onclick="if(event.target===this)closeModal()">
     <div class="modal-box">
-      <div style="font-weight:700;">Ảnh đã tạo — nhấn giữ ảnh để lưu vào máy (nếu không tự tải)</div>
-      <img id="previewImg" alt="Xem trước báo cáo giao ca" />
+      <div class="modal-head">
+        <div>
+          <div class="modal-title">Ảnh báo cáo giao ca đã sẵn sàng (1280 × 720 PNG)</div>
+          <div class="modal-hint">Trên điện thoại: nhấn giữ vào ảnh để lưu hoặc chọn nút Chia sẻ / Tải PNG bên dưới</div>
+        </div>
+      </div>
+      <img id="previewImg" alt="Xem trước báo cáo giao ca SPX Express" />
       <div class="modal-actions">
-        <a id="downloadLink" class="btn">Tải PNG</a>
-        <button id="shareBtn" class="btn btn-secondary" type="button" onclick="shareCurrentBlob()">Chia sẻ / Lưu</button>
-        <button class="btn btn-secondary" type="button" onclick="closeModal()">Đóng</button>
+        <a id="downloadLink" class="btn">Tải file PNG</a>
+        <button id="shareBtn" class="btn-secondary" type="button" onclick="shareCurrentBlob()">Chia sẻ / Lưu ảnh</button>
+        <button class="btn-secondary" type="button" onclick="closeModal()">Đóng</button>
       </div>
     </div>
   </div>
@@ -271,43 +1830,224 @@
       "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
       "https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js"
     ];
-    let lastBlob = null;
-    let lastFileName = "bao-cao-giao-ca-mega-b.png";
 
-    const fmt = (n) => Number(n || 0).toLocaleString("en-US");
-    const sync = () => {
-      outDate.textContent = inDate.value || "__/__/2026";
-      outShift.textContent = inShift.value || "";
-      outSup.textContent = `${inSup.value || "HV Team Shift Sup Tuấn Anh"} — Báo Cáo Giao Ca`;
-      outArea.textContent = `[ ${inArea.value || "Không vấn đề"} ]`;
-      outCcdc.textContent = `[ ${inCcdc.value || "Không vấn đề"} ]`;
-      outFte.textContent = inFte.value || 0;
-      outSbpo.textContent = inSbpo.value || 0;
-      outOs.textContent = inOs.value || 0;
-      const autoSum = (+inFte.value || 0) + (+inSbpo.value || 0) + (+inOs.value || 0);
-      outTotal.textContent = inTotal.value !== "" ? inTotal.value : autoSum;
-      outReceive.textContent = fmt(inReceive.value);
-      outPackd.textContent = fmt(inPackd.value);
-      outIssueStatus.textContent = `[ ${inIssueStatus.value || "Không vấn đề"} ]`;
-      outIssueNote.textContent = inIssueNote.value || "";
-      outPending.textContent = inPending.value || 0;
-      outHvReceive.textContent = inHvReceive.value || 0;
+    let lastBlob = null;
+    let lastFileName = "bao-cao-giao-ca-spx.png";
+    let totalManuallyEdited = false;
+    let dateManuallyEdited = false;
+
+    const formatToday = () => {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
     };
 
-    const fitBanner = () => {
+    function updateAutoDateUI() {
+      const btn = document.getElementById("btnAutoDate");
+      if (!btn) return;
+      if (dateManuallyEdited) {
+        btn.textContent = "↻ Hôm nay";
+        btn.classList.add("is-manual");
+        btn.title = "Bạn đang sửa tay — nhấn để quay về ngày hiện tại tự động";
+      } else {
+        btn.textContent = "Tự động";
+        btn.classList.remove("is-manual");
+        btn.title = "Đang tự động nhảy theo thời gian thực — bạn vẫn có thể nhập sửa trực tiếp";
+      }
+    }
+
+    function syncDateWithClock() {
+      if (dateManuallyEdited) return;
+      const today = formatToday();
+      if (inDate.value !== today) {
+        inDate.value = today;
+        sync();
+      }
+      updateAutoDateUI();
+    }
+
+    function resetDateToToday() {
+      dateManuallyEdited = false;
+      inDate.value = formatToday();
+      updateAutoDateUI();
+      sync();
+    }
+
+    const fmt = (n) => Number(n || 0).toLocaleString("en-US");
+
+    // Nhận diện thông minh trạng thái Bình thường vs Có phát sinh
+    function isNormalStatus(val) {
+      const normalized = (val || "").trim().toLowerCase();
+      if (!normalized) return true;
+      const okKeywords = ["không vấn đề", "khong van de", "ổn định", "on dinh", "bình thường", "binh thuong", "tốt", "ok", "đủ", "đảm bảo", "hoàn thành", "none"];
+      return okKeywords.some((kw) => normalized.includes(kw));
+    }
+
+    function applyStatusStyle(pillEl, val, extraBoxEl) {
+      const ok = isNormalStatus(val);
+      pillEl.classList.toggle("is-alert", !ok);
+      if (extraBoxEl) extraBoxEl.classList.toggle("is-alert", !ok);
+    }
+
+    // Đồng bộ màu sắc trực tiếp lên thuộc tính fill của SVG để html2canvas render chính xác 100%
+    function setBannerTheme(theme) {
+      const banner = document.getElementById("banner");
+      banner.classList.remove("theme-carbon", "theme-light");
+      if (theme === "carbon") banner.classList.add("theme-carbon");
+      if (theme === "light") banner.classList.add("theme-light");
+
+      document.querySelectorAll(".theme-chip").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.theme === theme);
+      });
+
+      const mainPaths = banner.querySelectorAll(".spx-brand-main");
+      const accentPolys = banner.querySelectorAll(".spx-brand-accent");
+      const subGroup = banner.querySelector(".spx-brand-sub");
+      const chev1 = document.getElementById("chev1");
+      const chev2 = document.getElementById("chev2");
+      const chev3 = document.getElementById("chev3");
+      const chev4 = document.getElementById("chev4");
+
+      if (theme === "carbon") {
+        mainPaths.forEach((p) => p.setAttribute("fill", "#FF5A36"));
+        accentPolys[0].setAttribute("fill", "#FF5A36");
+        accentPolys[1].setAttribute("fill", "#FFFFFF");
+        subGroup.setAttribute("fill", "#FFFFFF");
+        chev1.setAttribute("fill", "#EE4D2D"); chev1.setAttribute("fill-opacity", "0.18");
+        chev2.setAttribute("fill", "#EE4D2D"); chev2.setAttribute("fill-opacity", "0.10");
+        chev3.setAttribute("fill", "#FFFFFF"); chev3.setAttribute("fill-opacity", "0.05");
+        chev4.setAttribute("fill", "#EE4D2D"); chev4.setAttribute("fill-opacity", "0.12");
+      } else if (theme === "light") {
+        mainPaths.forEach((p) => p.setAttribute("fill", "#EE4D2D"));
+        accentPolys[0].setAttribute("fill", "#EE4D2D");
+        accentPolys[1].setAttribute("fill", "#111827");
+        subGroup.setAttribute("fill", "#111827");
+        chev1.setAttribute("fill", "#EE4D2D"); chev1.setAttribute("fill-opacity", "0.06");
+        chev2.setAttribute("fill", "#EE4D2D"); chev2.setAttribute("fill-opacity", "0.04");
+        chev3.setAttribute("fill", "#0F172A"); chev3.setAttribute("fill-opacity", "0.03");
+        chev4.setAttribute("fill", "#EE4D2D"); chev4.setAttribute("fill-opacity", "0.05");
+      } else {
+        mainPaths.forEach((p) => p.setAttribute("fill", "#FFFFFF"));
+        accentPolys[0].setAttribute("fill", "#FFFFFF");
+        accentPolys[1].setAttribute("fill", "#FFD1C2");
+        subGroup.setAttribute("fill", "#FFFFFF");
+        chev1.setAttribute("fill", "#FFFFFF"); chev1.setAttribute("fill-opacity", "0.08");
+        chev2.setAttribute("fill", "#FFFFFF"); chev2.setAttribute("fill-opacity", "0.05");
+        chev3.setAttribute("fill", "#111827"); chev3.setAttribute("fill-opacity", "0.10");
+        chev4.setAttribute("fill", "#FFFFFF"); chev4.setAttribute("fill-opacity", "0.06");
+      }
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = document.getElementById("customLogoImg");
+        const svg = document.getElementById("spxVectorLogo");
+        img.src = e.target.result;
+        img.style.display = "block";
+        svg.style.display = "none";
+        document.getElementById("btnResetLogo").style.display = "inline-block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCustomLogo() {
+      const img = document.getElementById("customLogoImg");
+      const svg = document.getElementById("spxVectorLogo");
+      img.removeAttribute("src");
+      img.style.display = "none";
+      svg.style.display = "block";
+      document.getElementById("inCustomLogo").value = "";
+      document.getElementById("btnResetLogo").style.display = "none";
+    }
+
+    function sync(sourceId) {
+      const hubName = (inHub.value || "KHO MEGA B").trim();
+      outHub.textContent = hubName;
+      outHubFooter.textContent = hubName.toUpperCase();
+      outDoneState.textContent = inDoneState.value || "Đã hoàn thành ca";
+
+      if (sourceId === "inDate") {
+        dateManuallyEdited = inDate.value.trim() !== formatToday();
+        updateAutoDateUI();
+      }
+      outDate.textContent = inDate.value || formatToday();
+      outShift.textContent = inShift.value || "Cuối Ca";
+      outSup.textContent = `${inSup.value || "HV Team Shift Sup Tuấn Anh"} — Báo Cáo Giao Ca`;
+
+      const areaVal = inArea.value || "Không vấn đề";
+      const ccdcVal = inCcdc.value || "Không vấn đề";
+      const issueVal = inIssueStatus.value || "Không vấn đề";
+
+      outArea.textContent = areaVal;
+      outCcdc.textContent = ccdcVal;
+      outIssueStatus.textContent = issueVal;
+
+      applyStatusStyle(document.getElementById("pillArea"), areaVal);
+      applyStatusStyle(document.getElementById("pillCcdc"), ccdcVal);
+      applyStatusStyle(document.getElementById("pillIssue"), issueVal, document.getElementById("issueNoteBox"));
+
+      const fte = +inFte.value || 0;
+      const sbpo = +inSbpo.value || 0;
+      const os = +inOs.value || 0;
+      const autoSum = fte + sbpo + os;
+
+      if (sourceId === "inTotal") {
+        totalManuallyEdited = inTotal.value !== "" && +inTotal.value !== autoSum;
+      } else if (["inFte", "inSbpo", "inOs"].includes(sourceId) && !totalManuallyEdited) {
+        inTotal.value = autoSum;
+      }
+
+      outFte.textContent = fte;
+      outSbpo.textContent = sbpo;
+      outOs.textContent = os;
+      outTotal.textContent = inTotal.value !== "" ? inTotal.value : autoSum;
+
+      const rec = Math.max(0, +inReceive.value || 0);
+      const pack = Math.max(0, +inPackd.value || 0);
+      outReceive.textContent = fmt(rec);
+      outPackd.textContent = fmt(pack);
+
+      const volPct = rec > 0 ? Math.min(100, (pack / rec) * 100) : 0;
+      const volPctText = rec > 0 ? `${((pack / rec) * 100).toFixed(1)}%` : "0.0%";
+      document.getElementById("volRatioFill").style.width = `${volPct.toFixed(1)}%`;
+      document.getElementById("volRatioVal").textContent = volPctText;
+
+      outIssueNote.textContent = inIssueNote.value || "Không có ghi chú phát sinh.";
+
+      const pending = Math.max(0, +inPending.value || 0);
+      const hvRec = Math.max(0, +inHvReceive.value || 0);
+      const hvTotal = pending + hvRec;
+      outPending.textContent = fmt(pending);
+      outHvReceive.textContent = fmt(hvRec);
+
+      const hvPct = hvTotal > 0 ? (hvRec / hvTotal) * 100 : 0;
+      document.getElementById("hvRatioFill").style.width = `${Math.min(100, hvPct).toFixed(1)}%`;
+      document.getElementById("hvRatioVal").textContent =
+        hvTotal > 0 ? `${hvPct.toFixed(1)}% (${fmt(hvRec)}/${fmt(hvTotal)})` : "0.0% (0/0)";
+    }
+
+    function fitBanner() {
       const stage = document.getElementById("bannerStage");
       const banner = document.getElementById("banner");
+      if (!stage || !banner) return;
       const scale = Math.min(1, stage.clientWidth / 1280);
       banner.style.transform = `scale(${scale})`;
       stage.style.height = `${Math.round(720 * scale)}px`;
-    };
+    }
 
     function loadHtml2Canvas() {
       if (window.html2canvas) return Promise.resolve(window.html2canvas);
       return new Promise((resolve, reject) => {
         let idx = 0;
         const tryNext = () => {
-          if (idx >= CDN_URLS.length) return reject(new Error("Không tải được thư viện xuất ảnh."));
+          if (idx >= CDN_URLS.length) {
+            return reject(new Error("Không tải được thư viện xuất ảnh. Vui lòng kiểm tra kết nối mạng."));
+          }
           const s = document.createElement("script");
           s.src = CDN_URLS[idx++];
           s.onload = () => resolve(window.html2canvas);
@@ -326,51 +2066,67 @@
       if (!lastBlob) return;
       const file = new File([lastBlob], lastFileName, { type: "image/png" });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: "Báo cáo giao ca SPX" });
+        await navigator.share({ files: [file], title: "Báo cáo giao ca SPX Express" });
       }
     }
 
-    async function exportPNG() {
+    async function exportPNG(copyOnly = false) {
       const btn = document.getElementById("btnExport");
+      const btnCopy = document.getElementById("btnCopy");
       const msg = document.getElementById("statusMsg");
       btn.disabled = true;
-      msg.textContent = "Đang tạo ảnh PNG...";
+      btnCopy.disabled = true;
+      msg.textContent = copyOnly ? "Đang tạo ảnh để sao chép..." : "Đang kết xuất ảnh PNG chuẩn HD...";
 
       const banner = document.getElementById("banner");
       const prevTransform = banner.style.transform;
-      const prevShadow = banner.style.boxShadow;
 
       try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
         const h2c = await loadHtml2Canvas();
-        // Tạm đưa về 1:1 để xuất đúng 1280x720 (scale 1.5 cân bằng nét & RAM điện thoại)
-        banner.style.transform = "scale(1)";
-        banner.style.boxShadow = "none";
-        const scale = window.innerWidth <= 768 ? 1.5 : 2;
+
+        banner.style.transform = "none";
+        const scale = window.innerWidth <= 768 ? 1.6 : 2;
 
         const canvas = await h2c(banner, {
           width: 1280,
           height: 720,
           scale,
           useCORS: true,
-          backgroundColor: "#F5F7FA"
+          backgroundColor: "#F1F4F9",
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: 1440
         });
 
-        lastFileName = `bao-cao-giao-ca-mega-b-${(inDate.value || "ca").replace(/\//g, "-")}.png`;
+        const cleanDate = (inDate.value || "ca").replace(/[^0-9a-zA-Z-_]/g, "-");
+        lastFileName = `spx-giao-ca-${cleanDate}.png`;
         const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
-        if (!blob) throw new Error("Không tạo được file PNG.");
+        if (!blob) throw new Error("Không tạo được dữ liệu ảnh PNG.");
         lastBlob = blob;
+
+        if (copyOnly) {
+          if (navigator.clipboard && window.ClipboardItem) {
+            await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+            msg.textContent = "Đã copy ảnh! Bạn có thể nhấn Ctrl+V trực tiếp vào Zalo / SeaTalk.";
+            return;
+          } else {
+            msg.textContent = "Trình duyệt không hỗ trợ copy trực tiếp — đã mở khung tải ảnh.";
+          }
+        }
 
         const file = new File([blob], lastFileName, { type: "image/png" });
         const url = URL.createObjectURL(blob);
 
-        // Ưu tiên Web Share API trên mobile nếu hỗ trợ
         const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
         if (isMobile && navigator.canShare && navigator.canShare({ files: [file] })) {
           try {
-            await navigator.share({ files: [file], title: "Báo cáo giao ca SPX" });
-            msg.textContent = "Đã mở menu lưu/chia sẻ ảnh.";
+            await navigator.share({ files: [file], title: "Báo cáo giao ca SPX Express" });
+            msg.textContent = "Đã mở menu chia sẻ / lưu ảnh.";
           } catch (_) {
-            // Người dùng hủy share -> vẫn mở modal xem trước để lưu thủ công
+            // Người dùng đóng menu share -> hiển thị modal xem trước để tải/nhấn giữ lưu
           }
         }
 
@@ -382,19 +2138,31 @@
         document.getElementById("shareBtn").style.display =
           (navigator.canShare && navigator.canShare({ files: [file] })) ? "block" : "none";
         document.getElementById("previewModal").classList.add("open");
-        if (!msg.textContent) msg.textContent = "Đã xuất ảnh thành công.";
+        msg.textContent = "Đã xuất ảnh PNG 16:9 thành công!";
       } catch (err) {
         msg.textContent = `Lỗi xuất ảnh: ${err.message}`;
       } finally {
         banner.style.transform = prevTransform;
-        banner.style.boxShadow = prevShadow;
         fitBanner();
         btn.disabled = false;
+        btnCopy.disabled = false;
       }
     }
 
-    document.querySelectorAll("input, textarea").forEach((el) => el.addEventListener("input", sync));
+    document.querySelectorAll("input, textarea").forEach((el) => {
+      if (el.type !== "file") {
+        el.addEventListener("input", () => sync(el.id));
+      }
+    });
     window.addEventListener("resize", fitBanner);
+    window.addEventListener("focus", syncDateWithClock);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) syncDateWithClock();
+    });
+
+    inDate.value = formatToday();
+    updateAutoDateUI();
+    setInterval(syncDateWithClock, 30000);
     sync();
     fitBanner();
   </script>
