@@ -930,7 +930,7 @@
     .vol-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
       flex: 1;
       justify-content: center;
     }
@@ -941,7 +941,7 @@
       justify-content: space-between;
       border: 1.5px solid #DCE3EC;
       border-radius: 12px;
-      padding: 9px 15px;
+      padding: 14px 16px;
       background: #FFFFFF;
     }
 
@@ -1695,14 +1695,6 @@
                       </div>
                     </div>
                   </div>
-
-                  <div class="ratio-strip">
-                    <span class="ratio-label">Tỷ lệ đóng gói / Nhận (Packd / Receive)</span>
-                    <div class="ratio-track">
-                      <div id="volRatioFill" class="ratio-fill" style="width:22.2%;"></div>
-                    </div>
-                    <span id="volRatioVal" class="ratio-val">22.2%</span>
-                  </div>
                 </div>
               </div>
 
@@ -1791,7 +1783,7 @@
                   <rect x="40" y="1" width="1.5" height="16" fill="#334155"/>
                   <rect x="43.5" y="1" width="2.5" height="16" fill="#EE4D2D"/>
                 </svg>
-                <span>SPX EXPRESS — <span id="outHubFooter">KHO MEGA B</span>
+                <span>SPX EXPRESS — <span id="outHubFooter">KHO MEGA B</span></span>
               </div>
               <div class="b-footer-right">
                 <span>Trạng thái:</span>
@@ -2005,11 +1997,6 @@
       const pack = Math.max(0, +inPackd.value || 0);
       outReceive.textContent = fmt(rec);
       outPackd.textContent = fmt(pack);
-
-      const volPct = rec > 0 ? Math.min(100, (pack / rec) * 100) : 0;
-      const volPctText = rec > 0 ? `${((pack / rec) * 100).toFixed(1)}%` : "0.0%";
-      document.getElementById("volRatioFill").style.width = `${volPct.toFixed(1)}%`;
-      document.getElementById("volRatioVal").textContent = volPctText;
 
       outIssueNote.textContent = inIssueNote.value || "Không có ghi chú phát sinh.";
 
